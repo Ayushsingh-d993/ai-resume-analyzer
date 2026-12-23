@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI | Smart Career Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <span>Resume<span class="brand-highlight">AI</span></span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#resume-section" class="nav-item">
+                <i class="fa-solid fa-file-circle-check"></i>
+                Resume Analysis
+            </a>
+
+            <a href="#jobs-section" class="nav-item">
+                <i class="fa-solid fa-briefcase"></i>
+                Job Search
+            </a>
+
+            <a href="#results-section" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i>
+                Results
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-circle-question"></i>
+                <h4>Need Help?</h4>
+                <p>Analyze your resume and find your next opportunity.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-robot"></i>
+                AI Powered Career Assistant
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h3>Dashboard</h3>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-indicator"></span>
+                <span>AI Assistant Active</span>
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+                <span class="hero-tag">
+                    <i class="fa-solid fa-sparkles"></i>
+                    YOUR AI CAREER PARTNER
+                </span>
+
+                <h1>Build a Resume That<br>
+                    <span>Gets You Hired.</span>
+                </h1>
+
+                <p>
+                    Analyze your resume, discover relevant jobs,
+                    get personalized feedback and improve your career
+                    opportunities with AI.
+                </p>
+
+                <a href="#resume-section" class="primary-btn">
+                    Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <div class="floating-icon icon-one">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="floating-icon icon-two">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE CARDS -->
+        <section class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+                <h3>Resume Analysis</h3>
+                <p>Get AI-powered resume insights.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3>Job Discovery</h3>
+                <p>Find jobs matching your profile.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon green">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Resume Optimizer</h3>
+                <p>Improve your resume with AI.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon orange">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <h3>Cover Letter</h3>
+                <p>Create personalized cover letters.</p>
+            </div>
+
+        </section>
+
+
+        <!-- RESUME UPLOAD -->
+        <section class="content-section" id="resume-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">STEP 01</span>
+                    <h2>Upload Your Resume</h2>
+                    <p>Start by uploading your existing resume in PDF format.</p>
+                </div>
+            </div>
+
+            <div class="upload-card" id="drop-zone">
+
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <h3>Drop your resume here</h3>
+                <p>or click below to browse your files</p>
+
+                <input type="file" id="resume-file" accept=".pdf" hidden>
+
+                <button class="secondary-btn" id="browse-btn" type="button">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Browse PDF
+                </button>
+
+                <div class="upload-info">
+                    <span><i class="fa-solid fa-file-pdf"></i> PDF only</span>
+                    <span>Maximum size: 10 MB</span>
+                </div>
+
+                <div id="upload-status" class="status-message"></div>
+
+            </div>
+
+        </section>
+        <!-- CANDIDATE DETAILS -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">STEP 02</span>
+                    <h2>Candidate Details</h2>
+                    <p>Enter your details before searching for jobs.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-group">
+                    <label for="candidate-name">Full Name</label>
+                    <input type="text" id="candidate-name"
+                        placeholder="Enter your full name">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- JOB SEARCH -->
+        <section class="content-section" id="jobs-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">STEP 03</span>
+                    <h2>Find Your Dream Job</h2>
+                    <p>Search relevant opportunities using your preferences.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="job-title">Job Title</label>
+                        <input type="text" id="job-title"
+                            placeholder="e.g. Python Developer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location"
+                            value="India" placeholder="Enter location">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Experience Level</label>
+
+                        <select id="experience">
+                            <option value="any">Any Experience Level</option>
+                            <option value="fresher">Fresher</option>
+                            <option value="entry level">Entry Level</option>
+                            <option value="junior">Junior</option>
+                            <option value="mid level">Mid Level</option>
+                            <option value="senior">Senior</option>
+                            <option value="lead">Lead</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="remote-only">
+                    <span>Show remote jobs only</span>
+                </label>
+
+                <button class="primary-btn" id="search-jobs-btn" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Jobs
+                </button>
+
+                <div id="job-status" class="status-message"></div>
+
+            </div>
+
+            <!-- JOB RESULTS -->
+            <div id="jobs-container" class="jobs-container hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Available Jobs</h2>
+                        <p>Select a job to analyze your resume against it.</p>
+                    </div>
+                </div>
+
+                <div id="job-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS -->
+        <section class="content-section" id="analysis-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">STEP 04</span>
+                    <h2>AI Resume Analysis</h2>
+                    <p>Get personalized feedback for your selected job.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <h3>Resume Optimization</h3>
+                <p>Would you like AI to improve your resume?</p>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="optimize-resume">
+                    <span>Yes, optimize my resume based on the job description.</span>
+                </label>
+
+                <button class="primary-btn" id="analyze-btn" type="button">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Analyze My Resume
+                </button>
+
+                <div id="analysis-status" class="status-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL RESULTS -->
+        <section class="content-section hidden" id="results-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">YOUR RESULTS</span>
+                    <h2>Resume Analysis Results</h2>
+                    <p>Your personalized AI-powered career report.</p>
+                </div>
+            </div>
+
+            <div id="skills-result" class="result-card">
+                <h3><i class="fa-solid fa-brain"></i> Extracted Skills</h3>
+                <div id="skills-content"></div>
+            </div>
+
+            <div id="feedback-result" class="result-card">
+                <h3><i class="fa-solid fa-comment-dots"></i> Resume Feedback</h3>
+                <div id="feedback-content"></div>
+            </div>
+
+            <div id="optimized-result" class="result-card hidden">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Optimized Resume</h3>
+                <div id="optimized-content"></div>
+                <button class="secondary-btn" id="download-resume-btn">
+                    <i class="fa-solid fa-download"></i>
+                    Download Optimized Resume
+                </button>
+            </div>
+
+            <div id="cover-result" class="result-card">
+                <h3><i class="fa-solid fa-envelope"></i> Generated Cover Letter</h3>
+                <div id="cover-content"></div>
+                <button class="secondary-btn" id="download-cover-btn">
+                    <i class="fa-solid fa-download"></i>
+                    Download Cover Letter
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="brand">
+                <i class="fa-solid fa-file-lines"></i>
+                Resume<span class="brand-highlight">AI</span>
+            </div>
+
+            <p>. Built for your career.</p>
+            <p>---Ayush Singh </p>
+        </footer>
+
+    </main>
+
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>
