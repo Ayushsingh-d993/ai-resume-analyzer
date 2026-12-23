@@ -69,5 +69,4 @@ groq
 langchain
 langchain-core
 pypdf
-```
 
